@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+
+  --color-brand-cream: #FAF7F2;
+  --color-brand-ivory: #FDFBF7;
+  --color-brand-beige: #F1ECE1;
+  --color-brand-sand: #E7DFC6;
+  --color-brand-charcoal: #2A2826;
+  --color-brand-dark: #161514;
+  --color-brand-terracotta: #C85A32;
+  --color-brand-terracotta-hover: #B44D27;
+  --color-brand-sage: #536B5C;
+  --color-brand-amber: #D9822B;
+  --color-brand-wa: #25D366;
+  --color-brand-wa-dark: #128C7E;
+}
+
+/* Custom Base & Utilities */
+:root {
+  --brand-bg: #FAF7F2;
+  --brand-card: #FFFFFF;
+  --brand-text: #1E1C1A;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  overflow-x: clip;
+}
+
+/* 3D Perspective & Depth Helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Realistic Shadow & Frame Styles */
+.shadow-frame {
+  box-shadow: 
+    0 10px 30px -5px rgba(22, 21, 20, 0.15),
+    0 20px 40px -10px rgba(22, 21, 20, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-float {
+  box-shadow: 
+    0 25px 50px -12px rgba(35, 30, 25, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-polaroid {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 25px -5px rgba(45, 35, 30, 0.12),
+    0 0 0 1px rgba(0,0,0,0.03);
+}
+
+.shadow-subtle {
+  box-shadow: 0 4px 20px -2px rgba(40, 30, 20, 0.06);
+}
+
+/* Film grain subtle overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 0);
+  background-size: 8px 8px;
+}
+
+/* Paper texture feel */
+.paper-texture {
+  background-color: #FAF7F2;
+  background-image: 
+    radial-gradient(#e4ded4 0.75px, transparent 0.75px), 
+    radial-gradient(#e4ded4 0.75px, #FAF7F2 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1ECE1;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CEBE;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B09E;
+}
+
+/* Washi Tape styling */
+.washi-tape {
+  background: rgba(255, 245, 230, 0.75);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  backdrop-filter: blur(2px);
+  border-left: 2px dashed rgba(200, 180, 160, 0.6);
+  border-right: 2px dashed rgba(200, 180, 160, 0.6);
+}
+
+/* Keyframes for gentle float */
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
+@keyframes slow-pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.animate-glow {
+  animation: slow-pulse-glow 4s ease-in-out infinite;
+}
